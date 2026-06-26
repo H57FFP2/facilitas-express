@@ -1,0 +1,85 @@
+.wrap {
+  background: var(--clay-night);
+  color: var(--sand);
+  position: relative;
+  overflow: hidden;
+}
+.wrap::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(70% 50% at 18% 12%, rgba(214,147,39,0.16), transparent 60%),
+    radial-gradient(60% 60% at 90% 90%, rgba(47,81,53,0.22), transparent 60%);
+  pointer-events: none;
+}
+
+.grid {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 0.92fr;
+  gap: clamp(2.5rem, 6vw, 5rem); align-items: center;
+}
+
+.title {
+  margin-top: 1rem;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  color: var(--sand);
+}
+.glow {
+  color: var(--ochre);
+  font-style: italic;
+}
+.body {
+  margin-top: 1.5rem; max-width: 50ch;
+  color: rgba(241,231,212,0.78);
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+}
+.body strong { color: var(--sand); font-weight: 700; }
+
+.benefits { margin-top: 1.8rem; list-style: none; display: grid; gap: 0.9rem; }
+.benefits li {
+  position: relative; padding-left: 1.8rem;
+  color: rgba(241,231,212,0.85);
+}
+.benefits li::before {
+  content: ""; position: absolute; left: 0; top: 0.5em;
+  width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg);
+  background: var(--ochre);
+}
+.benefits b { color: var(--sand); }
+
+/* ---- carte ---- */
+.mapCard {
+  background: rgba(247, 240, 226, 0.04);
+  border: 1px solid rgba(241,231,212,0.14);
+  border-radius: 20px;
+  padding: 1.4rem;
+  backdrop-filter: blur(4px);
+}
+.mapHead {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(241,231,212,0.55);
+  padding-bottom: 1rem;
+}
+.axis { color: var(--ochre); }
+
+.photo {
+  margin: 0 0 0.7rem; border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(241,231,212,0.12);
+}
+.photo img { width: 100%; height: clamp(140px, 17vw, 190px); object-fit: cover; display: block; }
+
+.regions {
+  margin-top: 1.4rem; padding-top: 1.2rem;
+  border-top: 1px solid rgba(241,231,212,0.1);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem;
+}
+.region { display: flex; flex-direction: column; gap: 0.2rem; }
+.zone { font-family: var(--font-display); font-weight: 540; font-size: 1rem; color: var(--sand); }
+.places { font-size: 0.78rem; color: rgba(241,231,212,0.55); }
+
+@media (max-width: 920px) {
+  .grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 460px) {
+  .regions { grid-template-columns: 1fr; }
+}

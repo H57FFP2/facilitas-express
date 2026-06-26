@@ -1,0 +1,65 @@
+.wrap { background: var(--sand-2); }
+.intro { max-width: 720px; }
+.title { margin-top: 1rem; font-size: clamp(2rem, 4.6vw, 3.4rem); }
+
+.timeline {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  list-style: none;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  position: relative;
+}
+.timeline::before {
+  content: ""; position: absolute; top: 7px; left: 4%; right: 4%; height: 2px;
+  background: repeating-linear-gradient(90deg, var(--hairline) 0 8px, transparent 8px 16px);
+}
+.step { position: relative; padding-top: 2.4rem; }
+.dot {
+  position: absolute; top: 0; left: 0;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--sand); border: 4px solid var(--terracotta);
+}
+.step:nth-child(2) .dot { border-color: var(--ochre); }
+.step:nth-child(3) .dot { border-color: var(--savane); }
+.step:nth-child(4) .dot { border-color: var(--indigo); }
+.num {
+  font-family: var(--font-display); font-style: italic; font-size: 0.95rem;
+  color: var(--ink-faint);
+}
+.stepTitle { margin-top: 0.3rem; font-size: 1.4rem; }
+.stepDesc { margin-top: 0.6rem; font-size: 0.92rem; color: var(--ink-soft); max-width: 28ch; }
+
+/* ---- chiffres ---- */
+.stats {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--hairline); border-radius: 18px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.stat {
+  padding: clamp(1.5rem, 3vw, 2.4rem) 1.5rem;
+  border-right: 1px solid var(--hairline);
+  text-align: left;
+}
+.stat:last-child { border-right: 0; }
+.statN {
+  display: block; font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(2rem, 4vw, 3rem); line-height: 1;
+  color: var(--terracotta);
+}
+.stat:nth-child(2) .statN { color: var(--ochre-d); }
+.stat:nth-child(3) .statN { color: var(--savane); }
+.stat:nth-child(4) .statN { color: var(--indigo); }
+.statL { display: block; margin-top: 0.6rem; font-size: 0.86rem; color: var(--ink-soft); }
+
+@media (max-width: 860px) {
+  .timeline { grid-template-columns: 1fr 1fr; }
+  .timeline::before { display: none; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--hairline); }
+}
+@media (max-width: 480px) {
+  .timeline { grid-template-columns: 1fr; }
+}

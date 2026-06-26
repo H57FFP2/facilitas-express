@@ -1,0 +1,156 @@
+/* ============================================================
+   FACILITAS EXPRESS — Système de design
+   Direction : éditorial "manifeste de fret", terres d'Afrique
+   ============================================================ */
+
+:root {
+  /* Fond sable / papier */
+  --sand:        #F1E7D4;
+  --sand-2:      #EADDC4;
+  --sand-3:      #E2D2B4;
+  --paper:       #F7F0E2;
+
+  /* Encre */
+  --ink:         #211913;
+  --ink-soft:    #4A3D31;
+  --ink-faint:   rgba(33, 25, 19, 0.55);
+  --hairline:    rgba(33, 25, 19, 0.16);
+
+  /* Terres d'Afrique */
+  --terracotta:  #BE4A28;
+  --terracotta-d:#9C3818;
+  --ochre:       #D69327;
+  --ochre-d:     #B5781A;
+  --savane:      #2F5135;   /* vert kente profond */
+  --indigo:      #243A63;   /* indigo / nuit du Sahel */
+  --clay-night:  #1A120C;
+
+  --grad-warm: linear-gradient(135deg, #BE4A28 0%, #D69327 100%);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+
+  --maxw: 1280px;
+  --gutter: clamp(20px, 5vw, 80px);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  background-color: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Texture papier : grain + contours topographiques */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 1;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+::selection { background: var(--terracotta); color: var(--paper); }
+
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 540;
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  font-optical-sizing: auto;
+}
+
+/* ---------- Utilitaires ---------- */
+.shell { max-width: var(--maxw); margin: 0 auto; padding-inline: var(--gutter); }
+.section { position: relative; z-index: 2; padding-block: clamp(80px, 11vw, 170px); }
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--terracotta-d);
+}
+
+.index-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--terracotta);
+}
+
+/* Filet kente : fine bande multicolore */
+.kente-rule {
+  height: 4px;
+  width: 100%;
+  border: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--terracotta) 0 18px,
+    var(--ochre) 18px 30px,
+    var(--savane) 30px 40px,
+    var(--indigo) 40px 52px
+  );
+  border-radius: 2px;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  --bg: var(--ink);
+  --fg: var(--paper);
+  display: inline-flex; align-items: center; gap: 0.6em;
+  font-family: var(--font-body);
+  font-weight: 600; font-size: 0.92rem;
+  letter-spacing: -0.01em;
+  padding: 0.95em 1.5em;
+  background: var(--bg); color: var(--fg);
+  border-radius: 100px; border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.4s var(--ease), background 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  position: relative; overflow: hidden;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(33,25,19,0.5); }
+.btn .arrow { transition: transform 0.4s var(--ease); }
+.btn:hover .arrow { transform: translateX(4px); }
+.btn--terra { --bg: var(--terracotta); --fg: var(--paper); }
+.btn--terra:hover { --bg: var(--terracotta-d); }
+.btn--ghost {
+  --bg: transparent; --fg: var(--ink);
+  border-color: var(--hairline);
+}
+.btn--ghost:hover { --bg: rgba(33,25,19,0.04); }
+.btn--indigo { --bg: var(--indigo); --fg: var(--paper); }
+.btn--indigo:hover { --bg: #1b2c4d; }
+
+/* ---------- Reveal au scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  will-change: opacity, transform;
+}
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}

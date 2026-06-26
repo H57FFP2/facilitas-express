@@ -1,0 +1,96 @@
+/* Identité visuelle distincte du service import-export (accent indigo) */
+.wrap { background: var(--sand-2); border-top: 1px solid var(--hairline); }
+
+.label {
+  display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+  padding-bottom: 1.6rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--hairline);
+}
+.svc {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.05rem;
+  color: var(--indigo);
+  padding: 0.3em 0.9em; border: 1.5px solid var(--indigo); border-radius: 100px;
+}
+.svcDesc {
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink-faint);
+}
+
+.head {
+  display: grid; grid-template-columns: 1.3fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem); align-items: end;
+}
+.title {
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  max-width: 16ch;
+}
+.it { font-style: italic; color: var(--indigo); }
+.headAside p { color: var(--ink-soft); max-width: 44ch; }
+.headAside a { margin-top: 1.4rem; }
+
+.banner {
+  position: relative;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+}
+.banner img { width: 100%; height: clamp(220px, 30vw, 380px); object-fit: cover; display: block; }
+.banner::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(26,18,12,0.55), transparent 55%);
+}
+.bannerTag {
+  position: absolute; left: clamp(1.2rem, 3vw, 2.4rem); bottom: clamp(1.2rem, 3vw, 2rem); z-index: 1;
+  color: var(--sand); font-family: var(--font-display); font-size: clamp(1.2rem, 2.5vw, 2rem);
+  font-style: italic; display: flex; flex-direction: column;
+}
+.bannerTag span {
+  font-family: var(--font-body); font-style: normal; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase; color: #C9D4EC; margin-bottom: 0.3rem;
+}
+
+.cards {
+  margin-top: 1.2rem;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem;
+}
+.card {
+  position: relative;
+  padding: 1.8rem 1.5rem 1.6rem;
+  border-radius: 16px;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  overflow: hidden;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 28px 50px -30px rgba(33,25,19,0.45); }
+.card::after {
+  content: ""; position: absolute; right: -30px; bottom: -30px;
+  width: 90px; height: 90px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--indigo), var(--savane)); opacity: 0.1;
+  transition: transform 0.6s var(--ease), opacity 0.6s var(--ease);
+}
+.card:hover::after { transform: scale(1.8); opacity: 0.16; }
+.card:hover { border-color: var(--indigo); }
+
+.step {
+  font-family: var(--font-display); font-style: italic;
+  font-size: 1.4rem; color: var(--indigo);
+}
+.kicker {
+  display: block; margin-top: 0.8rem;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.cardTitle { margin-top: 0.5rem; font-size: 1.25rem; position: relative; z-index: 1; }
+.cardDesc { margin-top: 0.7rem; font-size: 0.9rem; color: var(--ink-soft); position: relative; z-index: 1; }
+
+@media (max-width: 980px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .head { grid-template-columns: 1fr; align-items: start; }
+}
+@media (max-width: 480px) {
+  .cards { grid-template-columns: 1fr; }
+}
